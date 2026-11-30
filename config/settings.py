@@ -213,3 +213,9 @@ MAILERS = {
 }
 
 AUTH_USER_MODEL = 'marketplace.User'
+# Время жизни cookie сессии 
+SESSION_COOKIE_AGE = int(os.getenv('DJANGO_SESSION_COOKIE_AGE', '86400'))  # например, 24 часа
+# Продлевать срок жизни сессии при каждом запросе пользователя
+SESSION_SAVE_EVERY_REQUEST = True
+# Запретить чтение cookie сессии 
+SESSION_COOKIE_HTTPONLY = True

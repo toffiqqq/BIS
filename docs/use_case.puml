@@ -1,0 +1,29 @@
+@startuml
+left to right direction
+skinparam packageStyle rectangle
+
+actor "Guest" as Guest
+actor "Student" as Student
+actor "Admin" as Admin
+
+Guest <|-- Student
+
+rectangle "Student Marketplace" {
+  usecase "Browse & Search Active Listings\n(Title, Seller, Category)" as UC1
+  usecase "Register & Log In\n(Student ID)" as UC2
+  usecase "Post Item Listing\n(Price & 10-Ad Limit)" as UC3
+  usecase "Buy Item / Mark as Sold\n(Log Transaction)" as UC4
+  usecase "Leave Seller Review & Rating" as UC5
+  usecase "Manage Users, Categories\n& Listings (CRUD)" as UC6
+}
+
+Guest --> UC1
+Guest --> UC2
+
+Student --> UC3
+Student --> UC4
+Student --> UC5
+
+Admin --> UC1
+Admin --> UC6
+@enduml

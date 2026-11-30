@@ -1,0 +1,61 @@
+@startuml
+hide circle
+skinparam linetype ortho
+
+entity "User" as user {
+  * id : INT <<PK>>
+  --
+  * username : VARCHAR(150) <<UNIQUE>>
+  * email : VARCHAR(254)
+  * student_id : VARCHAR(20) <<UNIQUE>>
+  * password : VARCHAR(128)
+  * role : VARCHAR(20)
+  * balance : DECIMAL(10,2)
+}
+
+entity "Category" as category {
+  * id : INT <<PK>>
+  --
+  * name : VARCHAR(100) <<UNIQUE>>
+  description : TEXT
+}
+
+entity "ItemListing" as item {
+  * id : INT <<PK>>
+  --
+  * title : VARCHAR(100)
+  * price : DECIMAL(10,2)
+  * status : VARCHAR(20)
+  * created_at : TIMESTAMP
+  image : VARCHAR(100)
+  * seller_id : INT <<FK>> (CASCADE)
+  * category_id : INT <<FK>> (RESTRICT)
+}
+
+entity "Transaction" as tx {
+  * id : INT <<PK>>
+  --
+  * listing_id : INT <<FK>> (CASCADE)
+  * buyer_id : INT <<FK>> (CASCADE)
+  * completed_at : TIMESTAMP
+}
+
+entity "Review" as review {
+  * id : INT <<PK>>
+  --
+  * rating : INT (1..5)
+  * comment : TEXT
+  * created_at : TIMESTAMP
+  * reviewer_id : INT <<FK>> (CASCADE)
+  * seller_id : INT <<FK>> (CASCADE)
+  listing_id : INT <<FK>> (SET_NULL)
+}
+
+user ||--o{ item : "sells (seller_id)"
+category ||--o{ item : "categorizes (category_id)"
+item ||--o{ tx : "recorded in (listing_id)"
+user ||--o{ tx : "buys (buyer_id)"
+user ||--o{ review : "writes (reviewer_id)"
+user ||--o{ review : "receives (seller_id)"
+item |o--o{ review : "reviewed for (listing_id)"
+@enduml

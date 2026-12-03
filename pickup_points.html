@@ -1,0 +1,51 @@
+{% extends 'marketplace/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Pickup point" %} — Student Marketplace{% endblock %}
+
+{% block content %}
+<section class="pickup-page">
+    <div class="pickup-head">
+        <h1>{% trans "Pickup point" %}</h1>
+        <p class="muted">{% trans "Pick where you will collect your purchases. You can change it at any time." %}</p>
+    </div>
+
+    <form method="post" class="panel pickup-panel">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+
+        <div class="field pickup-search">
+            <label for="pickupSearch" class="visually-hidden">{% trans "Search by street" %}</label>
+            <input type="search" id="pickupSearch" placeholder="{% trans 'Search by street' %}" autocomplete="off">
+        </div>
+
+        <div class="pickup-list" role="radiogroup" aria-label="{% trans 'Pickup points' %}">
+            {% for point in points %}
+                <label class="pickup-option" data-address="{{ point.address|lower }}">
+                    <input type="radio" name="point" value="{{ point.pk }}" {% if current and current.pk == point.pk %}checked{% endif %} required>
+                    <span class="pickup-mark" aria-hidden="true"></span>
+                    <span class="pickup-body">
+                        <span class="pickup-address">{{ point.address }}</span>
+                        <span class="pickup-hours">
+                            {% trans "Daily" %} {{ point.opens|time:"H:i" }}–{{ point.closes|time:"H:i" }}
+                            {% if point.is_open %}
+                                <span class="open-dot is-open">{% trans "Open now" %}</span>
+                            {% else %}
+                                <span class="open-dot">{% trans "Closed now" %}</span>
+                            {% endif %}
+                        </span>
+                    </span>
+                    {% if current and current.pk == point.pk %}
+                        <span class="badge badge-soft">{% trans "Current" %}</span>
+                    {% endif %}
+                </label>
+            {% endfor %}
+            <p class="pickup-empty muted hidden">{% trans "No pickup points on this street." %}</p>
+        </div>
+
+        <div class="pickup-actions">
+            <button type="submit" class="btn btn-primary btn-lg">{% trans "Pick up here" %}</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

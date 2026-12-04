@@ -1,0 +1,68 @@
+{% extends 'marketplace/base.html' %}
+{% load i18n marketplace_extras %}
+
+{% block title %}{% trans "Cart" %} — Student Marketplace{% endblock %}
+
+{% block content %}
+    <div class="catalog-head">
+        <h2>🛒 {% trans "Your cart" %}</h2>
+        <a class="btn btn-outline btn-sm" href="{% url 'item_list' %}">← {% trans "Continue shopping" %}</a>
+    </div>
+
+    {% if items %}
+        <div class="cart-layout">
+            <div class="cart-list">
+                {% for entry in items %}
+                    <article class="cart-row {% if entry.listing.status != 'Active' %}is-unavailable{% endif %}">
+                        <img class="cart-img" src="{% category_image entry.listing.category.name %}" alt="" loading="lazy">
+                        <div class="cart-info">
+                            <h3 class="cart-title">{{ entry.listing.title }}</h3>
+                            <div class="cart-meta">
+                                {{ entry.listing.category.name }} · {% trans "Seller" %}: <strong>{{ entry.listing.seller.username }}</strong>
+                            </div>
+                            {% if entry.listing.status != 'Active' %}
+                                <span class="badge badge-fail">{% trans "No longer available" %}</span>
+                            {% endif %}
+                        </div>
+                        <div class="cart-price">{{ entry.listing.price }} <small>KZT</small></div>
+                        <form method="POST" action="{% url 'cart_remove' entry.listing.pk %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline btn-sm" aria-label="{% trans 'Remove' %}">✕</button>
+                        </form>
+                    </article>
+                {% endfor %}
+            </div>
+
+            <aside class="summary">
+                <h3>{% trans "Order summary" %}</h3>
+                <dl class="summary-lines">
+                    <div><dt>{% trans "Items" %}</dt><dd>{{ items|length }}</dd></div>
+                    <div><dt>{% trans "Total" %}</dt><dd class="summary-total">{{ total }} KZT</dd></div>
+                    <div><dt>{% trans "Your balance" %}</dt><dd>{{ balance }} KZT</dd></div>
+                </dl>
+
+                {% if not enough_funds %}
+                    <div class="alert alert-warning">
+                        <span>{% trans "Your balance is lower than the total. The payment will be declined." %}</span>
+                    </div>
+                {% endif %}
+                {% if has_unavailable %}
+                    <div class="alert alert-warning">
+                        <span>{% trans "Remove unavailable items before paying." %}</span>
+                    </div>
+                {% endif %}
+
+                <form method="POST" action="{% url 'checkout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-primary btn-lg btn-block">{% trans "Pay now" %}</button>
+                </form>
+            </aside>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>{% trans "Your cart is empty." %}</h3>
+            <p>{% trans "Add some items from the catalog." %}</p>
+            <a href="{% url 'item_list' %}" class="btn btn-primary">{% trans "Browse catalog" %}</a>
+        </div>
+    {% endif %}
+{% endblock %}

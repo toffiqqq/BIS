@@ -84,7 +84,42 @@
     <!-- Сетка карточек товаров -->
     <div class="card-grid">
         {% for item in items %}
+<<<<<<< ours
             {% include 'marketplace/_item_card.html' %}
+=======
+            <article class="card">
+                <!-- Картинка-заглушка по категории (локальный файл из static/) -->
+                <div class="card-media">
+                    <img src="{% category_image item.category.name %}" alt="{{ item.title }}" loading="lazy">
+                    <span class="badge badge-category">{{ item.category.name }}</span>
+                    <span class="badge badge-status">{{ item.status }}</span>
+                </div>
+
+                <div class="card-body">
+                    <h3 class="card-title">{{ item.title }}</h3>
+                    <p class="card-price">{{ item.price }} <small>KZT</small></p>
+
+                    <div class="card-meta">
+                        <div>👤 {% trans "Seller" %}: <strong>{{ item.seller.username }}</strong></div>
+                        <div>🕒 {{ item.created_at|date:"d M Y, H:i" }}</div>
+                    </div>
+
+                    {% if user.is_authenticated %}
+                        {% if user == item.seller %}
+                            <a href="{% url 'mark_as_sold' item.id %}" class="btn btn-success-outline btn-block">
+                                ✓ {% trans "Mark as Sold" %}
+                            </a>
+                        {% else %}
+                            <form method="POST" action="{% url 'cart_add' item.id %}">
+                                {% csrf_token %}
+                                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                                <button type="submit" class="btn btn-primary btn-block">🛒 {% trans "Add to cart" %}</button>
+                            </form>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </article>
+>>>>>>> theirs
         {% empty %}
             <!-- Если товаров нет или ничего не найдено -->
             <div class="empty-state">

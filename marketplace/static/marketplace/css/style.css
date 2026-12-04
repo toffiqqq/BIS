@@ -789,3 +789,5 @@ img { max-width: 100%; display: block; }
     .cart-row form { grid-column: 3; grid-row: 1; }
     .cart-price { grid-column: 2 / 4; }
 }
+
+.card-actions { padding: 0 1.1rem 1.1rem; margin: 0; }

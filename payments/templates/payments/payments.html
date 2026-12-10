@@ -6,7 +6,7 @@
 {% block content %}
     <div class="catalog-head">
         <h2>💳 {% trans "My payments" %}</h2>
-        <span class="results-count">{% trans "Balance" %}: <strong>{{ balance }} KZT</strong></span>
+        <span class="results-count">{% trans "Balance" %}: <strong>{{ balance|floatformat:"0g" }} ₸</strong></span>
     </div>
 
     {% if payments %}

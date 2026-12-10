@@ -15,8 +15,9 @@ class User(AbstractUser):
 
     @property
     def display_name(self):
-        """Имя для показа на сайте: имя пользователя, иначе логин."""
-        return self.first_name or self.username
+        """Имя и фамилия для показа на сайте; если не заданы — логин."""
+        full_name = f'{self.first_name} {self.last_name}'.strip()
+        return full_name or self.username
 
     def __str__(self):
         return self.username

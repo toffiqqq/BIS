@@ -283,7 +283,9 @@ def register_view(request):
         if form.is_valid():
             data = form.cleaned_data
             phone_auth.start_verification(request, data['phone'], 'register', {
-                'first_name': data['first_name'], 'student_id': data['student_id'],
+                'first_name': data['first_name'],
+                'last_name': data['last_name'],
+                'student_id': data['student_id'],
             })
             return redirect('verify_phone')
     else:
@@ -334,8 +336,13 @@ def verify_phone(request):
                 if User.objects.filter(phone=data['phone']).exists():
                     messages.error(request, _('This phone number is already registered.'))
                     return redirect('login')
-                user = User(username=_new_username(), phone=data['phone'],
-                            first_name=payload['first_name'], student_id=payload['student_id'])
+                user = User(
+                    username=_new_username(),
+                    phone=data['phone'],
+                    first_name=payload['first_name'],
+                    last_name=payload.get('last_name', ''),
+                    student_id=payload['student_id'],
+                )
                 user.set_unusable_password()
                 user.save()
                 login(request, user, backend='django.contrib.auth.backends.ModelBackend')

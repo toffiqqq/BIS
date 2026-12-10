@@ -362,7 +362,7 @@ msgid "No account with this phone number. Register first."
 msgstr "Аккаунта с таким номером нет. Сначала зарегистрируйтесь."
 
 msgid "Phone number"
-msgstr "Номер телефона"
+msgstr "Телефон нөмірі"
 
 msgid "Enter a phone number like +7 701 123 45 67."
 msgstr "Введите номер в формате +7 701 123 45 67."
@@ -490,7 +490,7 @@ msgid "Russian"
 msgstr "Русский"
 
 msgid "Kazakh"
-msgstr "Казахский"
+msgstr "Қазақша"
 
 msgid "Textbooks"
 msgstr "Учебники"
@@ -510,3 +510,114 @@ msgid_plural "%(counter)s reviews"
 msgstr[0] "%(counter)s отзыв"
 msgstr[1] "%(counter)s отзыва"
 msgstr[2] "%(counter)s отзывов"
+
+msgid "Cart"
+msgstr "Корзина"
+
+msgid "Your cart"
+msgstr "Ваша корзина"
+
+msgid "Continue shopping"
+msgstr "Продолжить покупки"
+
+msgid "No longer available"
+msgstr "Больше недоступен"
+
+msgid "Remove"
+msgstr "Удалить"
+
+msgid "Order summary"
+msgstr "Итого по заказу"
+
+msgid "Items"
+msgstr "Товары"
+
+msgid "Total"
+msgstr "Итого"
+
+msgid "Your balance"
+msgstr "Ваш баланс"
+
+msgid "Your balance is lower than the total. The payment will be declined."
+msgstr "Ваш баланс меньше суммы заказа. Оплата будет отклонена."
+
+msgid "Remove unavailable items before paying."
+msgstr "Удалите недоступные товары перед оплатой."
+
+msgid "Pay now"
+msgstr "Оплатить сейчас"
+
+msgid "Your cart is empty."
+msgstr "Ваша корзина пуста."
+
+msgid "Add some items from the catalog."
+msgstr "Добавьте товары из каталога."
+
+msgid "Browse catalog"
+msgstr "Перейти в каталог"
+
+msgid "My payments"
+msgstr "Мои платежи"
+
+msgid "Status"
+msgstr "Статус"
+
+msgid "Bank reference"
+msgstr "Номер операции банка"
+
+msgid "No payments yet."
+msgstr "Платежей пока нет."
+
+msgid "Success"
+msgstr "Успешно"
+
+msgid "Insufficient funds"
+msgstr "Недостаточно средств"
+
+msgid "Rejected by fraud check"
+msgstr "Отклонено антифрод-проверкой"
+
+msgid "Item unavailable"
+msgstr "Товар недоступен"
+
+msgid "This item is no longer available."
+msgstr "Этот товар больше недоступен."
+
+msgid "You cannot add your own listing to the cart."
+msgstr "Нельзя добавить собственное объявление в корзину."
+
+msgid "This item is already in your cart."
+msgstr "Этот товар уже в вашей корзине."
+
+#, python-format
+msgid "Payment rejected by the fraud check. %(msg)s"
+msgstr "Платёж отклонён антифрод-проверкой. %(msg)s"
+
+#, python-format
+msgid "%(exc)s Remove it from the cart and try again."
+msgstr "%(exc)s Удалите его из корзины и попробуйте снова."
+
+#, python-format
+msgid "\"%(title)s\" was added to your cart."
+msgstr "«%(title)s» добавлен в корзину."
+
+msgid "Item removed from your cart."
+msgstr "Товар удалён из корзины."
+
+#, python-format
+msgid "Payment successful! You paid %(total)s KZT. Bank reference: %(ref)s."
+msgstr "Оплата прошла успешно! Списано %(total)s KZT. Номер операции: %(ref)s."
+
+#, python-format
+msgid ""
+"Not enough funds: you need %(required)s KZT, but your balance is %(balance)s "
+"KZT (short by %(shortfall)s KZT)."
+msgstr ""
+"Недостаточно средств: требуется %(required)s KZT, но на вашем балансе "
+"%(balance)s KZT (не хватает %(shortfall)s KZT)."
+
+msgid "Payments"
+msgstr "Платежи"
+
+msgid "Add to cart"
+msgstr "В корзину"

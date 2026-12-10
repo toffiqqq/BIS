@@ -1,11 +1,11 @@
 """Корзина и оформление заказа: связывает fraud-проверку, банк и таблицы БД.
 
 Порядок оплаты (checkout):
-    1. корзина не пуста;
-    2. fraud-проверка (до любых денег);
-    3. в одной транзакции БД: пометить товары проданными (marketplace.services),
-       затем банк переводит деньги продавцам, затем запись Payment и очистка корзины;
-    4. любая ошибка на шаге 3 откатывает ВСЁ (товары снова Active, деньги на месте),
+1. корзина не пуста;
+2. fraud-проверка (до любых денег);
+3. в одной транзакции БД: проверить баланс, пометить товары проданными (marketplace.services),
+       сформировать банковский номер операции, сохранить запись Payment и очистить корзину;
+4. любая ошибка на шаге 3 откатывает ВСЁ (товары снова Active, деньги на месте),
        а попытка сохраняется в Payment со статусом ошибки.
 """
 from decimal import Decimal
@@ -83,9 +83,13 @@ def checkout(user):
         _record(user, listings, total, Payment.FRAUD_REJECTED, verdict.message)
         raise CheckoutError(f'Payment rejected by the fraud check. {verdict.message}')
 
-    # 2. Товары + деньги + запись — одной транзакцией.
+    # 2. Проверка единого баланса + перевод в purchase_listing + запись платежа — одной транзакцией.
     try:
         with transaction.atomic():
+            user.refresh_from_db(fields=['balance'])
+            if user.balance < total:
+                raise bank.InsufficientFunds(balance=user.balance, required=total)
+
             for listing in listings:
                 try:
                     purchase_listing(listing.pk, buyer=user)

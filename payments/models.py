@@ -1,6 +1,7 @@
 from django.conf import settings
 from django.db import models
 from django.db.models import Q
+from django.utils.translation import gettext_lazy as _
 
 
 class BankAccount(models.Model):
@@ -13,7 +14,6 @@ class BankAccount(models.Model):
 
     class Meta:
         constraints = [
-            # Страховка на уровне БД: баланс никогда не уходит в минус.
             models.CheckConstraint(condition=Q(balance__gte=0), name='bank_account_balance_gte_0'),
         ]
 
@@ -48,10 +48,10 @@ class Payment(models.Model):
     FRAUD_REJECTED = 'fraud_rejected'
     UNAVAILABLE = 'unavailable'
     STATUS_CHOICES = [
-        (SUCCESS, 'Success'),
-        (INSUFFICIENT_FUNDS, 'Insufficient funds'),
-        (FRAUD_REJECTED, 'Rejected by fraud check'),
-        (UNAVAILABLE, 'Item unavailable'),
+        (SUCCESS, _('Success')),
+        (INSUFFICIENT_FUNDS, _('Insufficient funds')),
+        (FRAUD_REJECTED, _('Rejected by fraud check')),
+        (UNAVAILABLE, _('Item unavailable')),
     ]
 
     user = models.ForeignKey(

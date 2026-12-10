@@ -509,3 +509,114 @@ msgid "%(counter)s review"
 msgid_plural "%(counter)s reviews"
 msgstr[0] "%(counter)s пікір"
 msgstr[1] "%(counter)s пікір"
+
+msgid "Cart"
+msgstr "Себет"
+
+msgid "Your cart"
+msgstr "Сіздің себетіңіз"
+
+msgid "Continue shopping"
+msgstr "Сатып алуды жалғастыру"
+
+msgid "No longer available"
+msgstr "Қолжетімсіз"
+
+msgid "Remove"
+msgstr "Өшіру"
+
+msgid "Order summary"
+msgstr "Тапсырыс қорытындысы"
+
+msgid "Items"
+msgstr "Тауарлар"
+
+msgid "Total"
+msgstr "Барлығы"
+
+msgid "Your balance"
+msgstr "Сіздің балансыңыз"
+
+msgid "Your balance is lower than the total. The payment will be declined."
+msgstr "Балансыңыз тапсырыс сомасынан аз. Төлем қабылданбайды."
+
+msgid "Remove unavailable items before paying."
+msgstr "Төлем жасамас бұрын қолжетімсіз тауарларды өшіріңіз."
+
+msgid "Pay now"
+msgstr "Қазір төлеу"
+
+msgid "Your cart is empty."
+msgstr "Сіздің себетіңіз бос."
+
+msgid "Add some items from the catalog."
+msgstr "Каталогтан тауарлар қосыңыз."
+
+msgid "Browse catalog"
+msgstr "Каталогты қарау"
+
+msgid "My payments"
+msgstr "Менің төлемдерім"
+
+msgid "Status"
+msgstr "Мәртебесі"
+
+msgid "Bank reference"
+msgstr "Банк нөмірі"
+
+msgid "No payments yet."
+msgstr "Әзірге төлемдер жоқ."
+
+msgid "Success"
+msgstr "Сәтті"
+
+msgid "Insufficient funds"
+msgstr "Қаражат жеткіліксіз"
+
+msgid "Rejected by fraud check"
+msgstr "Антифрод тексерісінен өтпеді"
+
+msgid "Item unavailable"
+msgstr "Тауар қолжетімсіз"
+
+msgid "This item is no longer available."
+msgstr "Бұл тауар енді қолжетімсіз."
+
+msgid "You cannot add your own listing to the cart."
+msgstr "Өз хабарландыруыңызды себетке қоса алмайсыз."
+
+msgid "This item is already in your cart."
+msgstr "Бұл тауар себетте бар."
+
+#, python-format
+msgid "Payment rejected by the fraud check. %(msg)s"
+msgstr "Төлем антифрод тексерісінен өтпеді. %(msg)s"
+
+#, python-format
+msgid "%(exc)s Remove it from the cart and try again."
+msgstr "%(exc)s Оны себеттен өшіріп, қайта көріңіз."
+
+#, python-format
+msgid "\"%(title)s\" was added to your cart."
+msgstr "«%(title)s» себетке қосылды."
+
+msgid "Item removed from your cart."
+msgstr "Тауар себеттен өшірілді."
+
+#, python-format
+msgid "Payment successful! You paid %(total)s KZT. Bank reference: %(ref)s."
+msgstr "Төлем сәтті өтті! Сіз %(total)s KZT төледіңіз. Банк нөмірі: %(ref)s."
+
+#, python-format
+msgid ""
+"Not enough funds: you need %(required)s KZT, but your balance is %(balance)s "
+"KZT (short by %(shortfall)s KZT)."
+msgstr ""
+"Қаражат жеткіліксіз: %(required)s KZT қажет, бірақ балансыңызда "
+"%(balance)s KZT бар (%(shortfall)s KZT жетіспейді)."
+
+msgid "Payments"
+msgstr "Төлемдер"
+
+msgid "Add to cart"
+msgstr "Себетке"

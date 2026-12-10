@@ -18,7 +18,7 @@
                         <div class="cart-info">
                             <h3 class="cart-title">{{ entry.listing.title }}</h3>
                             <div class="cart-meta">
-                                {{ entry.listing.category.name }} · {% trans "Seller" %}: <strong>{{ entry.listing.seller.username }}</strong>
+                                {% trans entry.listing.category.name %} · {% trans "Seller" %}: <strong>{{ entry.listing.seller.username }}</strong>
                             </div>
                             {% if entry.listing.status != 'Active' %}
                                 <span class="badge badge-fail">{% trans "No longer available" %}</span>

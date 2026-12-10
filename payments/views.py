@@ -2,11 +2,12 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
 from marketplace.models import ItemListing
 
-from . import bank, services
+from . import services
 from .models import Payment
 
 
@@ -23,13 +24,13 @@ def _safe_next(request, default='item_list'):
 @login_required
 def cart_view(request):
     items = services.get_cart(request.user)
-    account = bank.get_account(request.user)
     total = services.cart_total(items)
+    balance = request.user.balance
     return render(request, 'payments/cart.html', {
         'items': items,
         'total': total,
-        'balance': account.balance,
-        'enough_funds': account.balance >= total,
+        'balance': balance,
+        'enough_funds': balance >= total,
         'has_unavailable': any(i.listing.status != 'Active' for i in items),
     })
 
@@ -43,7 +44,7 @@ def cart_add(request, item_id):
     except services.CartError as exc:
         messages.error(request, str(exc))
         return redirect(_safe_next(request))
-    messages.success(request, f'"{listing.title}" was added to your cart.')
+    messages.success(request, _('"%(title)s" was added to your cart.') % {'title': listing.title})
     return redirect(_safe_next(request))
 
 
@@ -51,7 +52,7 @@ def cart_add(request, item_id):
 @require_POST
 def cart_remove(request, item_id):
     if services.remove_from_cart(request.user, item_id):
-        messages.success(request, 'Item removed from your cart.')
+        messages.success(request, _('Item removed from your cart.'))
     return redirect('cart')
 
 
@@ -65,7 +66,8 @@ def checkout_view(request):
         return redirect('cart')
     messages.success(
         request,
-        f'Payment successful! You paid {payment.total} KZT. Bank reference: {payment.bank_reference}.',
+        _('Payment successful! You paid %(total)s KZT. Bank reference: %(ref)s.')
+        % {'total': payment.total, 'ref': payment.bank_reference},
     )
     return redirect('payments')
 
@@ -78,5 +80,5 @@ def payments_view(request):
     )
     return render(request, 'payments/payments.html', {
         'payments': history,
-        'balance': bank.get_account(request.user).balance,
+        'balance': request.user.balance,
     })

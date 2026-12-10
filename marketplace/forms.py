@@ -35,7 +35,8 @@ class PhoneLoginForm(forms.Form):
 
 class PhoneRegisterForm(forms.Form):
     phone = PhoneField()
-    first_name = forms.CharField(label=_('Your name'), max_length=150)
+    first_name = forms.CharField(label=_('First name'), max_length=150)
+    last_name = forms.CharField(label=_('Last name'), max_length=150)
     student_id = forms.CharField(max_length=20, required=False, label=_('Student ID'))
 
     def clean_phone(self):

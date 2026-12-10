@@ -1,0 +1,28 @@
+@startuml
+left to right direction
+skinparam componentStyle rectangle
+
+actor "Student / Guest / Admin" as User
+
+node "Frontend (Browser)" {
+  [HTML5 / CSS3\n(Django Templates, i18n)] as UI
+}
+
+node "Backend (Python / Django)" {
+  [URLs & Views\n(Search, Auth, CRUD)] as Views
+  [Forms & Validation\n(Price & 10-Ad Limit)] as Forms
+  [Django ORM & Admin] as ORM
+}
+
+database "Storage" {
+  database "PostgreSQL\n(User, Category, ItemListing,\nTransaction, Review)" as DB
+  folder "Local Static & Media\n(Offline-ready assets)" as Files
+}
+
+User --> UI : HTTP / HTTPS
+UI <--> Views : GET / POST (CSRF)
+Views --> Forms : Validate input
+Forms --> ORM : Clean data
+ORM <--> DB : SQL queries (RESTRICT / CASCADE)
+UI <-- Files : Load CSS & images
+@enduml
